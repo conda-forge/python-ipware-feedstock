@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "4.1.1"
+  version: "5.0.1"
 
 package:
   name: python-ipware
@@ -9,7 +9,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/p/python-ipware/python_ipware-${{ version }}.tar.gz
-  sha256: fd6102058e74c29112b4376f8abbae718852c95f8de6965801de88ca9780d22f
+  sha256: 7bfc43b90f81b2942cef586efc4491cbc5c4e8d8781e568a461e9e8342e7d683
 
 build:
   number: 0
@@ -20,6 +20,7 @@ requirements:
   host:
     - python ${{ python_min }}.*
     - hatchling
+    - hatch-fancy-pypi-readme >=24
     - pip
   run:
     - python >=${{ python_min }}
