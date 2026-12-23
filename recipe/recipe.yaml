@@ -1,0 +1,46 @@
+schema_version: 1
+
+context:
+  version: "5.0.1"
+
+package:
+  name: python-ipware
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/p/python-ipware/python_ipware-${{ version }}.tar.gz
+  sha256: 7bfc43b90f81b2942cef586efc4491cbc5c4e8d8781e568a461e9e8342e7d683
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling
+    - hatch-fancy-pypi-readme >=24
+    - pip
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - python_ipware
+      pip_check: true
+      python_version:
+        - ${{ python_min }}
+        - '*'
+
+about:
+  summary: A Python package to retrieve users IP address
+  repository: https://github.com/un33k/python-ipware
+  homepage: https://pypi.org/project/python-ipware/
+  license: MIT
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - swainn
